@@ -29,3 +29,8 @@ jobs:
 
       - name: Unit tests and debug build
         run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: vmflow-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
